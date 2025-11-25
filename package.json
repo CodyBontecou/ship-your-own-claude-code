@@ -1,4 +1,5 @@
 {
+  "type": "module",
   "dependencies": {
     "@vercel/sandbox": "^1.0.4",
     "ms": "^2.1.3"
