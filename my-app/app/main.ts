@@ -3,7 +3,7 @@
 import { Sandbox } from '@vercel/sandbox'
 import { generateAgentScript } from './generateAgentScript'
 
-export async function main() {
+export async function main(prompt: string) {
     const apiKey = process.env.ANTHROPIC_API_KEY
     const gitAccessToken = process.env.GIT_ACCESS_TOKEN
 
@@ -33,7 +33,7 @@ export async function main() {
         stdout: process.stdout,
     })
 
-    const generatedScript = generateAgentScript(gitAccessToken)
+    const generatedScript = generateAgentScript(prompt, gitAccessToken)
 
     await sandbox.writeFiles([
         {

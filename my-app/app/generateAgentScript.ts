@@ -1,4 +1,7 @@
-export function generateAgentScript(gitAccessToken: string): string {
+export function generateAgentScript(
+    prompt: string,
+    gitAccessToken: string
+): string {
     return `
 import { query } from '@anthropic-ai/claude-agent-sdk';
 
@@ -6,7 +9,7 @@ console.log('SDK imported successfully');
 console.log('SDK is ready to use');
 
 const result = query({
-        prompt: "Update the onboarding button to be bright red. Once updated, create a pull request to github with these changes",
+        prompt: "${prompt}",
         options: {
             permissionMode: 'acceptEdits', // Auto-accept file edits
             maxTurns: 20, // Limit agent iterations
