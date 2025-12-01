@@ -50,7 +50,7 @@ const result = query({
     })
 
     for await (const message of result) {
-        console.log(JSON.stringify({ type: message.type, data: message }))
+        console.log(JSON.stringify(message))
 
         if (message.type === 'result' && message.is_error) {
             console.error('Agent completed with errors')
